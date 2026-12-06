@@ -6,6 +6,8 @@ package com.hakarakurt.campus.resource.manager;
 import model.User;
 import model.Student;
 import model.AcademicStaff;
+import model.Book;
+import model.StudyRoom;
 
 /**
  *
@@ -22,5 +24,19 @@ public class CampusResourceManager {
 
         System.out.println(u2);
         System.out.println("Academic Staff Limit: " + u2.getMaxBorrowLimit() + " | Time: " + u2.getBorrowDurationDays());
+        
+        Book book1 = new Book("B001", "Clean Code", "Robert C. Martin", "978-0132350884");
+        StudyRoom room1 = new StudyRoom("R101", "Silent Study Room A", 4);
+        
+        book1.borrow(u1);
+        System.out.println(book1);
+        book1.returnResource();
+        System.out.println("After return: " + book1);
+
+        room1.reserve(u2, "14:00-16:00");
+        System.out.println(room1);
+        room1.cancelReservation();
+        System.out.println("After cancel: " + room1);    
+        
     }
 }
