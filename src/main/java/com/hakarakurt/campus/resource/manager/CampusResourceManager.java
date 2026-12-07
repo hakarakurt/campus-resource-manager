@@ -3,11 +3,15 @@
  */
 
 package com.hakarakurt.campus.resource.manager;
-import model.User;
-import model.Student;
+
+import exception.ResourceNotFoundException;
 import model.AcademicStaff;
 import model.Book;
+import model.Student;
 import model.StudyRoom;
+import model.User;
+import repository.ResourceRepository;
+import repository.UserRepository;
 
 /**
  *
@@ -38,5 +42,22 @@ public class CampusResourceManager {
         room1.cancelReservation();
         System.out.println("After cancel: " + room1);    
         
+        System.out.println("\n--- Repository Tests ---");
+        UserRepository userRepo = new UserRepository();
+        ResourceRepository resourceRepo = new ResourceRepository();
+
+        userRepo.save(u1);
+        userRepo.save(u2);
+        resourceRepo.save(book1);
+        resourceRepo.save(room1);
+
+        System.out.println("Found User: " + userRepo.findById("U001"));
+        System.out.println("Total Resources: " + resourceRepo.findAll().size());
+
+        try {
+            resourceRepo.findById("B999");
+        } catch (ResourceNotFoundException e) {
+            System.out.println("Caught expected exception: " + e.getMessage());
+        }
     }
 }
